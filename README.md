@@ -1,1 +1,1 @@
-# Moringa-AI-Capstone-Project-Beginner-s-Toolkit-with-GenAI
+# Moringa-AI-Capstone-Project-Beginner-Toolkit-with-GenAI
