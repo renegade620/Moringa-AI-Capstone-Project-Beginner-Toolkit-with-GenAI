@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Todo List</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 50px auto; }
+        .todo { padding: 10px; border: 1px solid #ddd; margin: 10px 0; }
+        .completed { text-decoration: line-through; color: #999; }
+        button { padding: 5px 10px; margin: 0 5px; }
+    </style>
+</head>
+<body>
+    <h1>📝 My Todo List</h1>
+    
+    <a href="{% url 'todo_create' %}">
+        <button>+ Add New Todo</button>
+    </a>
+    
+    {% if todos %}
+        {% for todo in todos %}
+            <div class="todo {% if todo.completed %}completed{% endif %}">
+                <h3>{{ todo.title }}</h3>
+                <p>{{ todo.description }}</p>
+                <small>Created: {{ todo.created_at|date:"M d, Y" }}</small>
+                
+                <br><br>
+                
+                <a href="{% url 'todo_toggle' todo.pk %}">
+                    <button>{% if todo.completed %}✓ Done{% else %}○ Mark Done{% endif %}</button>
+                </a>
+                
+                <a href="{% url 'todo_delete' todo.pk %}">
+                    <button style="background-color: #ff6b6b; color: white;">Delete</button>
+                </a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No todos yet. <a href="{% url 'todo_create' %}">Create one!</a></p>
+    {% endif %}
+</body>
+</html>
